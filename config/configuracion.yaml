@@ -1,0 +1,42 @@
+# ============================================================
+# CONFIGURACIÓN DEL EXPERIMENTO
+# Los mismos valores se aplican a todos los modelos.
+# ============================================================
+
+datos:
+  # "demo":    genera dibujos sintéticos, solo para comprobar que el código funciona
+  # "carpeta": usa las imágenes (carpeta o archivo .zip) indicadas en "ruta"
+  origen: demo
+  ruta: datos/semillas
+
+  # Proporción para prueba. Solo se usa si los datos NO están separados en train y test.
+  proporcion_test: 0.20
+
+  # Si hay VARIAS imágenes de la misma semilla, indica cómo reconocerla en el nombre del
+  # archivo, para que no quede repartida entre entrenamiento y prueba.
+  #   Ejemplo: lote03_semilla015_b.jpg  ->  patron_grupo: '(lote\d+_semilla\d+)'
+  patron_grupo: null
+
+modelos:
+  modelos: [mobilenet_v2, shufflenet_v2_x1_0, resnet18]
+  preentrenado: true        # usa pesos de ImageNet
+  congelar_base: false      # true: entrena solo la última capa (muy pocas imágenes)
+
+entrenamiento:
+  k_particiones: 5          # particiones de la validación cruzada
+  epocas: 15
+  tamano_lote: 32           # reducir si falta memoria
+  tasa_aprendizaje: 0.0003  # valor inicial; disminuye hasta cero
+  decaimiento_pesos: 0.0001
+  tamano_imagen: 224
+  pesos_por_clase: true     # compensa clases desbalanceadas
+  aumento_datos: true       # false si el brillo o la orientación indican viabilidad
+
+medicion:
+  pais: MEX                 # país cuya intensidad de carbono se usa
+  segundos_medicion: 30     # duración de la medición de energía en inferencia
+
+general:
+  semilla: 42               # semilla aleatoria, para repetir el experimento
+  procesos_lectura: 0       # procesos auxiliares para leer imágenes; probar 2 o 4 si son grandes
+  guardar_modelos: true

@@ -1,0 +1,13 @@
+# PyTorch con soporte para GPU NVIDIA (CUDA 12.6)
+--extra-index-url https://download.pytorch.org/whl/cu126
+codecarbon==3.3.3
+ipykernel==7.4.0
+jupyterlab==4.6.7
+matplotlib==3.11.2
+numpy==2.4.6
+pandas==3.1.2
+pillow==13.0.0
+PyYAML==6.0.4
+scikit-learn==1.9.1
+torch==2.14.1+cu126
+torchvision==0.29.1+cu126

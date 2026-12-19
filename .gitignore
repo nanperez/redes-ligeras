@@ -1,0 +1,20 @@
+# Imágenes: no se publican (las de demo se generan solas)
+datos/*
+!datos/semillas/
+datos/semillas/*
+!datos/semillas/.gitkeep
+
+# Resultados y modelos entrenados
+resultados/
+*.pt
+emissions.csv
+
+# Archivos temporales de Python y Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Sistema y editor
+desktop.ini
+.vscode/
