@@ -50,11 +50,12 @@ El nombre de cada carpeta es el nombre de la clase. Si hay varias imágenes de u
 
 ### 2. Ejecutar
 
+Los comandos se ejecutan desde la carpeta del proyecto, con el entorno activado (`conda activate redes_ligeras`). Para crearlo, consulta [Mantenimiento](#mantenimiento).
+
 **Opción A. Cuaderno:** abre `cuadernos/experimento.ipynb` en VS Code con el kernel `redes_ligeras`, o en Jupyter:
 
 ```powershell
-cd "C:\Users\nancy\OneDrive\Documentos\Redes Ligeras"
-& "C:\Users\nancy\miniconda3\envs\redes_ligeras\python.exe" -m jupyter lab cuadernos/experimento.ipynb
+python -m jupyter lab cuadernos/experimento.ipynb
 ```
 
 Los datos se indican en la celda 2.1 y los hiperparámetros en la 3.1. Los valores de esas celdas tienen prioridad sobre el archivo YAML.
@@ -62,8 +63,7 @@ Los datos se indican en la celda 2.1 y los hiperparámetros en la 3.1. Los valor
 **Opción B. Terminal:** edita `config/configuracion.yaml` (por ejemplo, `origen: carpeta`) y ejecuta:
 
 ```powershell
-cd "C:\Users\nancy\OneDrive\Documentos\Redes Ligeras"
-& "C:\Users\nancy\miniconda3\envs\redes_ligeras\python.exe" main.py
+python main.py
 ```
 
 **Opción C. Google Colab:** sube la carpeta completa del proyecto a Google Drive, abre el cuaderno con Colab y selecciona una GPU.
@@ -99,7 +99,7 @@ Añade una línea a `REGISTRO` en `redes_ligeras/modelos.py` con el nombre de la
 Comprobar el código después de modificarlo:
 
 ```powershell
-& "C:\Users\nancy\miniconda3\envs\redes_ligeras\python.exe" -m unittest discover pruebas
+python -m unittest discover pruebas
 ```
 
 Volver a crear el entorno en otro equipo con GPU NVIDIA:
